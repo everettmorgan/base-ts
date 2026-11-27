@@ -40,7 +40,8 @@
     "test": "yarn lint && yarn typecheck && yarn tests",
     "test-publish": "npm pack --dry-run --cache .npm",
     "tests": "vitest run --coverage",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "verify-package": "node scripts/verify-package.cjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
