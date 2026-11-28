@@ -63,5 +63,8 @@ jobs:
       - name: Build
         run: yarn build
 
-      - name: Verify package
+      - name: Verify built package
+        run: yarn verify-package
+
+      - name: Verify package contents
         run: yarn test-publish

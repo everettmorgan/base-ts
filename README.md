@@ -76,13 +76,14 @@ Useful scripts:
 - `yarn typecheck` - typecheck source and tests without emitting files.
 - `yarn tests` - run Vitest with V8 coverage.
 - `yarn build` - bundle ESM + CommonJS output and type declarations into `dist/` with tsup.
+- `yarn verify-package` - verify the built `dist/` output: every `main`, `module`, `types`, and `exports` target declared in `package.json` exists, and both the ESM and CommonJS entrypoints load in Node.js. Run it after `yarn build`.
 - `yarn test-publish` - run a package dry-run with the generated output.
 
 ## Continuous Integration
 
 GitHub Actions runs on pushes, pull requests, merge queues, and manual dispatches.
 
-- Node.js CI runs on Node.js 22, 24, and 26. Each job installs with Corepack-managed Yarn 4.14.1, then runs linting, typechecking, Vitest coverage, builds, and a package dry-run.
+- Node.js CI runs on Node.js 22, 24, and 26. Each job installs with Corepack-managed Yarn 4.14.1, then runs linting, typechecking, Vitest coverage, builds, `yarn verify-package` (built-package verification of `dist/` artifacts and ESM/CommonJS loading), and a package dry-run.
 - The Node.js 24 job also runs `yarn npm audit --recursive --all`.
 - CodeQL analyzes JavaScript and TypeScript with the extended security and quality query packs after an install and build.
 - Dependabot checks npm and GitHub Actions updates weekly and groups related update pull requests.
